@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0f12">
+<meta name="description" content="Keyptu og seldu notaðan skíða-, hlaupa- og útivistarbúnað beint frá fólki.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Önnur ferð</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, premium, alpine: a trusted gear market, not a classifieds board
+   IDEA: the trail map and piste sign: contour lines behind everything, condition graded like ski runs (blue circle, red square, black diamond)
+   PICTURE: a layered mountain range with glacier caps at the top of the feed, then the live listings
+   COLOUR and TYPE: deep night slate, glacier blue as the one accent, piste red/black only on condition markers; Big Shoulders Display + Manrope
+   LAYOUT: app shell, glass top bar, hero with search overlapping its foot, icon rail of categories, airy grid, floating pill tab bar */
+:root{color-scheme:dark;--bg:#0b0f12;--card:#141a1f;--card2:#1a2128;--ink:#eef3f6;--quiet:#8d9aa5;--line:#232b32;--accent:#7cc7ff;--accent-ink:#06233b;--ice:#16252e;--ice-ink:#bfe2f5;--deep:#2b6f9e;
+--disp:"Big Shoulders Display",Impact,"Arial Narrow",sans-serif;--body:Manrope,Inter,system-ui,sans-serif}
+:root[data-theme]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg) url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='640'%20height='640'%20fill='none'%20stroke='%237cc7ff'%20stroke-opacity='.055'%20stroke-width='1.1'%3E%3Cpath%20d='M-40%2030c90-38%20170%2034%20260%204s170-58%20250-18%20120%2040%20170%2012'/%3E%3Cpath%20d='M-40%20100c90-38%20170%2034%20260%204s170-58%20250-18%20120%2040%20170%2012'/%3E%3Cpath%20d='M-40%20170c90-38%20170%2034%20260%204s170-58%20250-18%20120%2040%20170%2012'/%3E%3Cpath%20d='M-40%20240c90-38%20170%2034%20260%204s170-58%20250-18%20120%2040%20170%2012'/%3E%3Cpath%20d='M-40%20310c90-38%20170%2034%20260%204s170-58%20250-18%20120%2040%20170%2012'/%3E%3Cpath%20d='M-40%20380c90-38%20170%2034%20260%204s170-58%20250-18%20120%2040%20170%2012'/%3E%3Cpath%20d='M-40%20450c90-38%20170%2034%20260%204s170-58%20250-18%20120%2040%20170%2012'/%3E%3Cpath%20d='M-40%20520c90-38%20170%2034%20260%204s170-58%20250-18%20120%2040%20170%2012'/%3E%3Cpath%20d='M-40%20590c90-38%20170%2034%20260%204s170-58%20250-18%20120%2040%20170%2012'/%3E%3C/svg%3E") 0 0/640px 640px;color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip;padding-bottom:calc(112px + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;line-height:1.05;text-wrap:balance}
+h1,h2{font-family:var(--disp);font-weight:800;letter-spacing:.005em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{position:sticky;top:0;z-index:20;background:rgba(11,15,18,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.05);padding-top:env(safe-area-inset-top)}
+.bar{display:flex;align-items:center;gap:8px;height:60px}
+.icon{width:44px;height:44px;border:0;background:none;border-radius:14px;display:grid;place-items:center;flex:none;color:var(--ink)}
+.icon:hover{background:var(--card)}
+.icon svg{width:22px;height:22px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.brand svg{width:30px;height:30px;flex:none}
+.brand b{font:800 26px/1 var(--disp);letter-spacing:.01em}
+.free{margin-left:auto;color:var(--accent);font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px;white-space:nowrap;border:1px solid rgba(124,199,255,.35)}
+/* hero */
+.hero{position:relative;margin:0 calc(-1*max(4vw,16px));padding:26px max(4vw,16px) 58px;overflow:hidden;background:linear-gradient(180deg,#081118 0%,#0c1c28 60%,#0b0f12 100%)}
+.hero .peaks{position:absolute;left:0;right:0;bottom:0;width:100%;height:100%;pointer-events:none}
+.hero .htext{position:relative;max-width:620px}
+.hero h1{font-size:clamp(38px,5.6vw,66px);line-height:.94}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{margin:10px 0 0;color:#b8c7d2;font-size:15px;max-width:400px}
+@media(max-width:600px){.hero p{display:none}}
+.hero .hs{display:flex;gap:18px;margin-top:14px;font-size:13.5px;color:#9fb3c1}
+.hero .hs b{display:block;font:800 26px/1 var(--disp);color:var(--ink)}
+.search{position:relative;z-index:2;margin-top:-28px}
+.search input{width:100%;height:56px;border:1px solid var(--line);background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%237cc7ff' stroke-width='2'%3E%3Ccircle cx='9' cy='9' r='6'/%3E%3Cpath d='m14 14 4 4'/%3E%3C/svg%3E") no-repeat 18px 50%;border-radius:18px;padding:0 18px 0 48px;font-size:16px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.search input::placeholder{color:#6f7d88}
+.crail{display:flex;gap:10px;overflow-x:auto;padding:18px 0 4px;scrollbar-width:none;scroll-snap-type:x proximity}
+.crail::-webkit-scrollbar{display:none}
+.ct{flex:none;width:86px;border:0;background:none;display:grid;justify-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--quiet);text-align:center;line-height:1.2;scroll-snap-align:start;padding:0}
+.ct .ci{width:60px;height:60px;border-radius:20px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;color:var(--ink);transition:transform .15s,background .15s}
+.ct .ci svg{width:26px;height:26px}
+.ct:hover .ci{transform:translateY(-2px)}
+.ct[aria-pressed=true]{color:var(--ink)}
+.ct[aria-pressed=true] .ci{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.meta{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin:26px 0 14px;color:var(--quiet);font-size:14px}
+.meta h2{font-size:clamp(30px,4vw,42px);color:var(--ink)}
+.linkb{border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;min-height:40px;padding:0 14px;border-radius:999px;white-space:nowrap;font-size:14px}
+.activecat{display:none}
+/* grid + cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:26px 18px}
+@media(max-width:440px){.grid{grid-template-columns:1fr 1fr;gap:20px 12px}}
+.card{background:none;border:0;text-align:left;padding:0;display:flex;flex-direction:column;color:inherit}
+.ph{position:relative;aspect-ratio:4/5;background:var(--card) linear-gradient(160deg,#16252e,#0f161b);overflow:hidden;border-radius:18px;box-shadow:0 1px 0 rgba(255,255,255,.04) inset}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+.card:hover .ph img{transform:scale(1.04)}
+.ph .noimg{position:absolute;inset:0;display:grid;place-items:center;color:var(--quiet);font-size:13px}
+.new{position:absolute;left:10px;top:10px;background:rgba(11,15,18,.72);backdrop-filter:blur(8px);color:var(--accent);font-size:12px;font-weight:700;padding:5px 9px;border-radius:999px}
+.sold{position:absolute;inset:0;background:rgba(5,8,10,.66);display:grid;place-items:center;color:#fff;font:800 30px var(--disp);letter-spacing:.06em}
+.cb{padding:12px 2px 0}
+.cb .pr{font:800 24px/1 var(--disp);letter-spacing:.01em}
+.cb h3{font:600 14.5px/1.35 var(--body);margin-top:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#d6dee4}
+.cb p{margin:6px 0 0;font-size:12.5px;color:var(--quiet);display:flex;align-items:center;gap:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* piste condition markers */
+.pist{display:inline-block;width:11px;height:11px;flex:none;vertical-align:-1px}
+.pA{border-radius:50%;background:#2f8fe0;box-shadow:0 0 0 2px rgba(47,143,224,.25)}
+.pB{background:#e0443c;border-radius:2px;box-shadow:0 0 0 2px rgba(224,68,60,.22)}
+.pC{background:#000;transform:rotate(45deg) scale(.86);border:1.5px solid #d7dde2}
+.empty{border:1px solid var(--line);background:var(--card);border-radius:22px;padding:40px 22px;text-align:center;color:var(--quiet);margin:8px 0}
+.empty h3{color:var(--ink);font:800 30px/1 var(--disp);margin-bottom:8px}
+.empty .btn{margin-top:14px}
+.btn{border:0;border-radius:14px;min-height:50px;padding:0 22px;font-weight:700;background:var(--ink);color:var(--bg)}
+.btn.acc{background:var(--accent);color:var(--accent-ink);box-shadow:0 8px 24px rgba(124,199,255,.22)}
+.btn.ghost{background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.btn.danger{background:none;border:1px solid #6b2a2a;color:#ff8a80}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14px;border-radius:12px;box-shadow:none}
+.btn:disabled{opacity:.5;cursor:default}
+/* floating tab bar */
+nav.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;width:min(460px,calc(100% - 24px));background:rgba(20,26,31,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.07);border-radius:26px;padding:6px;display:flex;justify-content:space-around;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+nav.tabs button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;font-weight:700;color:var(--quiet);padding:7px 2px;border-radius:20px;min-height:54px;position:relative}
+nav.tabs button svg{width:23px;height:23px}
+nav.tabs button[aria-current=page]{color:var(--ink)}
+nav.tabs button[aria-current=page]:not(.sellb)::after{content:"";position:absolute;bottom:3px;width:4px;height:4px;border-radius:50%;background:var(--accent)}
+nav.tabs .sellb span.plus{width:50px;height:50px;margin-top:-26px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;box-shadow:0 8px 22px rgba(124,199,255,.35),0 0 0 5px var(--bg)}
+nav.tabs .sellb span.plus svg{width:22px;height:22px}
+nav.tabs .sellb[aria-current=page]{color:var(--accent)}
+.badge{position:absolute;top:3px;left:calc(50% + 5px);background:var(--accent);color:var(--accent-ink);font-size:10.5px;font-weight:800;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 5px}
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(2px);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.open{opacity:1;pointer-events:auto}
+aside.drawer{position:fixed;top:0;bottom:0;left:0;width:min(330px,86vw);background:var(--bg);z-index:41;transform:translateX(-100%);transition:transform .28s cubic-bezier(.2,.8,.2,1);padding:calc(18px + env(safe-area-inset-top)) 14px 24px;overflow:auto;border-right:1px solid var(--line)}
+aside.drawer.open{transform:none}
+aside.drawer h2{font-size:38px;padding:6px 10px 14px}
+.dcat{display:flex;align-items:center;gap:14px;width:100%;border:0;background:none;padding:10px;border-radius:16px;text-align:left;font-weight:600;min-height:56px}
+.dcat:hover,.dcat[aria-current=true]{background:var(--card)}
+.dcat .dot{width:40px;height:40px;border-radius:13px;background:var(--card2);display:grid;place-items:center;flex:none;color:var(--ink)}
+.dcat[aria-current=true] .dot{background:var(--accent);color:var(--accent-ink)}
+.dcat .dot svg{width:21px;height:21px}
+.dcat .n{margin-left:auto;color:var(--quiet);font-size:13.5px;font-weight:600}
+/* forms */
+form.f{max-width:640px;margin:26px 0 40px;display:grid;gap:18px}
+form.f h2{font-size:clamp(40px,6vw,56px)}
+.field{display:grid;gap:7px}
+.field label{font-weight:700;font-size:14px}
+.field small{color:var(--quiet);font-size:13px;font-weight:500}
+.field input,.field select,.field textarea{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:13px 15px;font-size:16px;min-height:52px;width:100%}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px rgba(124,199,255,.15)}
+.field textarea{min-height:120px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.two{grid-template-columns:1fr}}
+.conds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.conds label{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--card);cursor:pointer;font-weight:600;font-size:13.5px;position:relative;display:grid;gap:8px}
+.conds label b{display:flex;align-items:center;gap:8px;font:800 22px/1 var(--disp)}
+.conds input{position:absolute;opacity:0}
+.conds label:has(input:checked){border-color:var(--accent);background:#132331}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.photos .p{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--card)}
+.photos .p img{width:100%;height:100%;object-fit:cover}
+.photos .p button{position:absolute;top:5px;right:5px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.7);color:#fff;font-size:16px;line-height:1}
+.add{aspect-ratio:1;border:1.5px dashed #34414b;border-radius:14px;display:grid;place-items:center;text-align:center;font-size:12.5px;font-weight:600;color:var(--quiet);cursor:pointer;padding:6px;background:rgba(124,199,255,.03)}
+.add span{display:block;font-size:28px;color:var(--accent);line-height:1}
+.err{color:#ff8a80;font-size:14px;min-height:1em;margin:0}
+/* rows */
+.list{display:grid;gap:10px;margin:12px 0 24px}
+.row{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px;text-align:left;width:100%;color:inherit}
+.row .th{width:64px;height:64px;border-radius:12px;overflow:hidden;background:var(--card2)}
+.row .th img{width:100%;height:100%;object-fit:cover}
+.row h3{font:700 15px var(--body)}
+.row p{margin:3px 0 0;font-size:13px;color:var(--quiet);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:560px){.row.own{grid-template-columns:56px 1fr}.row.own .th{width:56px;height:56px}.row.own .acts{grid-column:1/-1;justify-content:flex-start}}
+.av{border-radius:50%;background:linear-gradient(140deg,#2b6f9e,#7cc7ff);color:var(--accent-ink);display:grid;place-items:center;font-weight:800;overflow:hidden;flex:none}
+.av img{width:100%;height:100%;object-fit:cover}
+/* messages */
+.trow{grid-template-columns:52px 1fr auto}
+.trow .when{font-size:12.5px;color:var(--quiet);align-self:start}
+.trow.unread{border-color:rgba(124,199,255,.4)}
+.trow.unread h3::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-left:8px;vertical-align:2px}
+.thead{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);position:sticky;top:61px;background:rgba(11,15,18,.9);backdrop-filter:blur(12px);z-index:5}
+.thead .who{font-weight:700}
+.thead .it{font-size:13px;color:var(--quiet);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chat{display:flex;flex-direction:column;gap:8px;padding:16px 0 150px;max-width:720px}
+.bub{max-width:78%;padding:10px 15px;border-radius:20px 20px 20px 6px;background:var(--card);border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere}
+.bub.me{align-self:flex-end;background:var(--accent);color:var(--accent-ink);border-color:var(--accent);border-radius:20px 20px 6px 20px}
+.bub time{display:block;font-size:11px;opacity:.65;margin-top:2px}
+.compose{position:fixed;left:0;right:0;bottom:calc(84px + env(safe-area-inset-bottom));z-index:25}
+.compose form{display:flex;gap:8px;padding:10px max(4vw,16px);max-width:760px;margin:0 auto}
+.compose input{flex:1;height:52px;border:1px solid var(--line);border-radius:26px;padding:0 18px;background:var(--card);font-size:16px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.compose button{border-radius:26px}
+.warn{font-size:13px;color:#a9bccb;background:#111c24;border:1px solid #1d2f3c;border-radius:14px;padding:11px 14px;margin:12px 0}
+/* profile */
+.phead{display:flex;gap:16px;align-items:center;margin:24px 0 12px}
+.phead h2{font-size:clamp(36px,6vw,52px)}
+.phead p{margin:4px 0 0;color:var(--quiet);font-size:14px}
+.stats{display:flex;gap:10px;margin:16px 0}
+.stats div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.stats b{display:block;font:800 36px/1 var(--disp)}
+.stats span{font-size:13px;color:var(--quiet);font-weight:600}
+.info{display:grid;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+.info div{display:flex;gap:10px;font-size:15px}
+.info span{color:var(--quiet);width:90px;flex:none}
+.info b{font-weight:600;overflow-wrap:anywhere}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px;margin:20px 0 4px}
+.seg button{flex:1;border:0;background:none;border-radius:12px;min-height:42px;font-weight:700;color:var(--quiet)}
+.seg button[aria-pressed=true]{background:var(--card2);color:var(--ink)}
+.avedit{display:flex;align-items:center;gap:16px}
+/* modal */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center}
+.modal.open{display:flex}
+@media(min-width:760px){.modal{align-items:center}}
+.sheet{background:var(--bg);width:min(760px,100%);max-height:92vh;overflow:auto;border-radius:26px 26px 0 0;padding-bottom:env(safe-area-inset-bottom);border:1px solid var(--line)}
+@media(min-width:760px){.sheet{border-radius:26px}}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:#0e1418;aspect-ratio:4/3}
+.gal img{flex:none;width:100%;height:100%;object-fit:contain;scroll-snap-align:start}
+.gnav{display:flex;justify-content:center;gap:8px;padding:10px}
+.gnav button{width:44px;height:36px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.det{padding:20px 22px 26px;display:grid;gap:14px}
+.det .pr{font:800 44px/1 var(--disp);color:var(--accent)}
+.det h2{font-size:34px}
+.facts{display:flex;flex-wrap:wrap;gap:8px}
+.facts span{background:var(--card);border:1px solid var(--line);color:#cfdbe3;border-radius:999px;padding:7px 12px;font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.det .desc{white-space:pre-wrap;margin:0;color:#cfd8de}
+.seller{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:18px;padding:12px;background:var(--card);text-align:left;width:100%;color:inherit}
+.seller small{display:block;color:var(--quiet);font-size:13px}
+.close{position:sticky;top:12px;float:right;margin:12px 12px -56px 0;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.65);backdrop-filter:blur(8px);color:#fff;font-size:22px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--quiet);margin:34px 0 6px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.note{font-size:12.5px;color:#66737d;margin:6px 0 30px}
+.toast{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-size:14px;font-weight:600;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <button class="icon" id="menu" aria-label="Opna flokka" aria-controls="drawer" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brand" href="#" id="home" aria-label="Önnur ferð, forsíða">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#7cc7ff"/><path d="M6 30 16 14l6 9 4-5 8 12z" fill="#06233b"/><path d="M16 14l3 4.8-3 2.2-3-2z" fill="#fff"/></svg>
+      <b>Önnur ferð</b>
+    </a>
+    <span class="free">Frítt að selja</span>
+  </div>
+</header>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Flokkar" aria-hidden="true">
+  <h2>Flokkar</h2>
+  <div id="dcats"></div>
+</aside>
+
+<main class="wrap">
+  <section id="v-browse">
+    <div class="hero">
+      <svg class="peaks" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <circle cx="1010" cy="64" r="30" fill="#7cc7ff" opacity=".14"/>
+        <path d="M0 210 140 120 230 170 380 70 520 160 640 100 780 175 900 85 1040 160 1200 110V300H0z" fill="#1a3a50"/>
+        <path d="M380 70 410 92 395 98 372 90 352 98zM900 85 928 104 912 110 890 102 872 108z" fill="#dff1ff" opacity=".55"/>
+        <path d="M0 250 180 160 300 215 470 120 600 205 760 140 880 210 1040 150 1200 200V300H0z" fill="#22526e"/>
+        <path d="M470 120 504 146 486 153 466 143 444 152zM1040 150 1068 170 1052 176 1032 168 1014 175z" fill="#eaf6ff" opacity=".8"/>
+        <path d="M0 270 220 225 420 262 640 230 860 266 1060 238 1200 258V300H0z" fill="#0b0f12"/>
+      </svg>
+      <div class="htext">
+        <h1>Búnaður sem á <em>aðra ferð</em> eftir.</h1>
+        <p>Keyptu og seldu notaðan skíða-, hlaupa- og útivistarbúnað beint frá fólki. Frítt að selja.</p>
+        <div class="hs" id="hstats"></div>
+      </div>
+    </div>
+    <div class="search"><input id="q" type="search" placeholder="Leita, t.d. skíðaskór 27,5 eða Norrøna" aria-label="Leita"></div>
+    <div class="crail" id="crail" role="group" aria-label="Flokkar"></div>
+    <div id="catpill"></div>
+    <div class="meta"><h2 id="bh">Valið fyrir þig</h2><button class="linkb" id="shuffle">Stokka upp</button></div>
+    <div class="grid" id="grid"></div>
+    <div id="bstate"></div>
+    <div class="legend"><span><i class="pist pA"></i>A · Eins og nýtt</span><span><i class="pist pB"></i>B · Gott</span><span><i class="pist pC"></i>C · Notað</span></div>
+    <p class="note">Kaupandi og seljandi semja sjálfir um greiðslu og afhendingu. Önnur ferð tekur enga þóknun.</p>
+  </section>
+
+  <section id="v-sell" hidden>
+    <form class="f" id="sf" novalidate>
+      <h2 id="sfh">Seldu búnaðinn þinn</h2>
+      <div class="field">
+        <label>Myndir <small>(allt að 6, fyrsta myndin birtist á forsíðu)</small></label>
+        <div class="photos" id="ph"></div>
+        <input type="file" id="file" accept="image/*" multiple hidden>
+      </div>
+      <div class="field"><label for="f-title">Titill</label><input id="f-title" maxlength="80" placeholder="t.d. Atomic Redster skíði 170 cm"></div>
+      <div class="two">
+        <div class="field"><label for="f-cat">Flokkur</label><select id="f-cat"></select></div>
+        <div class="field"><label for="f-size">Stærð</label><input id="f-size" maxlength="30" placeholder="t.d. M, 42, 170 cm, 27,5"></div>
+      </div>
+      <div class="field"><label>Ástand</label>
+        <div class="conds" id="conds">
+          <label><input type="radio" name="cond" value="A"><b><i class="pist pA"></i>A</b>Eins og nýtt</label>
+          <label><input type="radio" name="cond" value="B" checked><b><i class="pist pB"></i>B</b>Gott</label>
+          <label><input type="radio" name="cond" value="C"><b><i class="pist pC"></i>C</b>Notað</label>
+        </div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="f-price">Verð (kr.)</label><input id="f-price" inputmode="numeric" placeholder="t.d. 25000"></div>
+        <div class="field"><label for="f-loc">Staðsetning</label><input id="f-loc" maxlength="40" placeholder="t.d. Reykjavík"></div>
+      </div>
+      <div class="field"><label for="f-desc">Lýsing</label><textarea id="f-desc" maxlength="1500" placeholder="Hversu mikið notað, gallar, hvað fylgir með…"></textarea></div>
+      <p class="err" id="ferr" role="alert"></p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn acc" id="fsave" type="submit">Setja á sölu</button>
+        <button class="btn ghost" id="fcancel" type="button" hidden>Hætta við</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="v-msgs" hidden>
+    <div class="meta"><h2>Skilaboð</h2></div>
+    <div class="list" id="threads"></div>
+  </section>
+
+  <section id="v-thread" hidden>
+    <div class="thead"><button class="icon" id="tback" aria-label="Til baka"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><div id="tav"></div><div style="min-width:0"><div class="who" id="twho"></div><div class="it" id="tit"></div></div></div>
+    <p class="warn">Aðeins þú og viðmælandinn sjáið þessi skilaboð. Sendu aldrei lykilorð eða kortanúmer og hittu fólk á öruggum stað.</p>
+    <div class="chat" id="chat"></div>
+    <div class="compose" id="compose" hidden><form id="cf"><input id="cin" maxlength="1000" placeholder="Skrifa skilaboð…" aria-label="Skilaboð" autocomplete="off"><button class="btn acc" type="submit">Senda</button></form></div>
+  </section>
+
+  <section id="v-profile" hidden></section>
+  <section id="v-seller" hidden></section>
+</main>
+
+<nav class="tabs" aria-label="Valmynd">
+  <button data-v="browse" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>Skoða</button>
+  <button data-v="sell" class="sellb"><span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg></span>Selja</button>
+  <button data-v="msgs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z" stroke-linejoin="round"/></svg>Skilaboð<span class="badge" id="mbadge" hidden></span></button>
+  <button data-v="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.3-6.5 8-6.5s7 2 8 6.5"/></svg>Prófíll</button>
+</nav>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Auglýsing"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
